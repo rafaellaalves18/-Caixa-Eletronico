@@ -1,0 +1,88 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{B1FC2AC4-0D46-4F0D-9CC8-3B2E308D6687}</ProjectGuid>
+    <ProjectVersion>17.0</ProjectVersion>
+    <FrameworkType>VCL</FrameworkType>
+    <MainSource>CaixaEletronico.dpr</MainSource>
+    <Base>True</Base>
+    <Config Condition="'$(Config)'==''">Debug</Config>
+    <Platform Condition="'$(Platform)'==''">Win32</Platform>
+    <TargetedPlatforms>1</TargetedPlatforms>
+    <AppType>Application</AppType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Base)'!=''">
+    <SanitizedProjectName>CaixaEletronico</SanitizedProjectName>
+    <DCC_UnitSearchPath>Forms;Models;Services;Data;Utils;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+    <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;Vcl;Vcl.Imaging;Winapi;$(DCC_Namespace)</DCC_Namespace>
+    <DCC_ImageBase>00400000</DCC_ImageBase>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Config)'=='Debug'">
+    <CfgParent>Base</CfgParent>
+    <Base>true</Base>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Config)'=='Release'">
+    <CfgParent>Base</CfgParent>
+    <Base>true</Base>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Base_Win32)'!=''">
+    <CfgParent>Base</CfgParent>
+    <Base>true</Base>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
+    <CfgParent>Cfg_1</CfgParent>
+    <Base>true</Base>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Cfg_2_Win32)'!=''">
+    <CfgParent>Cfg_2</CfgParent>
+    <Base>true</Base>
+  </PropertyGroup>
+  <ItemGroup>
+    <DelphiCompile Include="$(MainSource)">
+      <MainSource>MainSource</MainSource>
+    </DelphiCompile>
+    <DCCReference Include="Forms\uFrmUsuario.pas">
+      <Form>frmUsuario</Form>
+      <FormType>dfm</FormType>
+    </DCCReference>
+    <DCCReference Include="Forms\uFrmLogin.pas">
+      <Form>frmLogin</Form>
+      <FormType>dfm</FormType>
+    </DCCReference>
+    <DCCReference Include="Forms\uFrmPrincipal.pas">
+      <Form>frmPrincipal</Form>
+      <FormType>dfm</FormType>
+    </DCCReference>
+    <DCCReference Include="Forms\uFrmCaixa.pas">
+      <Form>frmCaixa</Form>
+      <FormType>dfm</FormType>
+    </DCCReference>
+    <DCCReference Include="Forms\uFrmAuditoriaCaixa.pas">
+      <Form>frmAuditoriaCaixa</Form>
+      <FormType>dfm</FormType>
+    </DCCReference>
+    <DCCReference Include="Models\uUsuario.pas"/>
+    <DCCReference Include="Models\uCaixa.pas"/>
+    <DCCReference Include="Models\uAuditoriaCaixa.pas"/>
+    <DCCReference Include="Utils\uMoedaUtils.pas"/>
+    <DCCReference Include="Data\uDatabase.pas"/>
+    <DCCReference Include="Data\uUsuarioFiredac.pas"/>
+    <DCCReference Include="Data\uCaixaFiredac.pas"/>
+    <DCCReference Include="Data\uAuditoriaCaixaFiredac.pas"/>
+    <DCCReference Include="Services\uUsuarioService.pas"/>
+    <DCCReference Include="Services\uPlanejadorSaque.pas"/>
+    <DCCReference Include="Services\uAuditoriaCaixaService.pas"/>
+    <DCCReference Include="Services\uCaixaService.pas"/>
+    <BuildConfiguration Include="Release">
+      <Key>Cfg_2</Key>
+      <CfgParent>Base</CfgParent>
+    </BuildConfiguration>
+    <BuildConfiguration Include="Base">
+      <Key>Base</Key>
+    </BuildConfiguration>
+    <BuildConfiguration Include="Debug">
+      <Key>Cfg_1</Key>
+      <CfgParent>Base</CfgParent>
+    </BuildConfiguration>
+  </ItemGroup>
+  <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')" />
+</Project>
